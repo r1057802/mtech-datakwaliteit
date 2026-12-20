@@ -1,0 +1,29 @@
+# Bronbestanden, referentiegegevens en alle gegenereerde resultaten
+bronbestanden/
+kbo_zip/
+nis code/
+resultaten/
+
+# Ook losse kopieën van spreadsheets, exports en rapporten buiten deze mappen
+*.xls*
+*.xlt*
+*.ods
+*.csv
+*.tsv
+*.zip
+*.json
+*.html
+*.htm
+*.pdf
+
+# Oude bestanden en opdrachttekst
+_niet_meer_nodig/
+CLAUDE (12).md
+
+# Tijdelijke bestanden
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+.env
+.env.*
+~$*
