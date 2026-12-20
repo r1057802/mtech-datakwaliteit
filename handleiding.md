@@ -30,9 +30,13 @@ python -m pip install pandas openpyxl xlrd jupyter ipykernel
 
 ## 2. Maak een aparte map voor het nieuwe jaar
 
+**Bij een nieuwe download van GitHub** pak je het zipbestand uit. Geef de map waarin `handleiding.md` staat de naam van het nieuwe werkjaar, bijvoorbeeld `Mtech+ 2027`. De invoermappen staan al klaar. Laat de lege bestanden `.gitkeep` staan en ga verder met stap 3.
+
+**Als je vertrekt van de map van vorig jaar**, volg je deze stappen.
+
 1. Sluit Excel en sluit de oude notebooks in VS Code.
 2. Open Verkenner met **Windows+E**. Maak naast de vorige projectmap een nieuwe map, bijvoorbeeld `Mtech+ 2027`. Bewaar de map van vorig jaar volledig.
-3. Kopieer de map `notebooks` en de twee bestanden `KBO_adressen_handleiding.md` en `data_quality_register.md` naar de nieuwe map.
+3. Kopieer de map `notebooks` en de bestanden `handleiding.md`, `data_quality_register.md` en `.gitignore` naar de nieuwe map.
 4. Maak in de jaarmap drie lege mappen aan met de namen `bronbestanden`, `kbo_zip` en `nis code`. Let op de spatie in `nis code`.
 5. Open `bronbestanden` en maak daarin de twee submappen `crm` en `balans` aan.
 
@@ -45,8 +49,9 @@ Mtech+ 2027\
 │   └── balans\                    NOM-lijsten (stap 4)
 ├── kbo_zip\                       Uitgepakte KBO-bestanden (stap 5)
 ├── nis code\                      bpost en Statbel (stap 6)
-├── notebooks\                     Kopie van vorig jaar
-├── KBO_adressen_handleiding.md
+├── notebooks\                     Notebooks voor stap 8
+├── .gitignore
+├── handleiding.md
 └── data_quality_register.md
 ```
 
@@ -137,7 +142,7 @@ Je hoeft geen code te typen. De extra notebook `audit_opdracht.ipynb` is alleen 
 ## 9. Bekijk of print het rapport
 
 1. Open in Verkenner de jaarmap en ga naar `resultaten\rapport`.
-2. Dubbelklik op [datakwaliteit_rapport.html](resultaten/rapport/datakwaliteit_rapport.html). Het rapport opent lokaal in je browser. Je hebt hiervoor geen ChatGPT of VS Code nodig.
+2. Dubbelklik op `datakwaliteit_rapport.html`. Dit bestand verschijnt na stap 8 en opent lokaal in je browser. Je hebt hiervoor geen ChatGPT of VS Code nodig.
 3. Klik bovenaan achtereenvolgens op **CRM voor**, **CRM na**, **NOM voor** en **NOM na**. Bij *voor* zie je problemen in de bron. Bij *na* zie je wat er is aangepast en wat nog aandacht vraagt.
 4. Wil je een pdf? Klik op **Afdrukken** en kies **Opslaan als PDF**. Kies A3 liggend, zet achtergrondafbeeldingen aan en kop- en voetteksten uit. Controleer in het afdrukvoorbeeld of alle vier de pagina's volledig zichtbaar zijn.
 

@@ -2,7 +2,7 @@
 
 **Uitvoering van 20 december 2026** met `mtech+_werkgevers_PC.xlsx`, WG_BALANS 2025-K3, KBO van 4 december 2026, bpost 2025 en REFNIS van 1 januari 2025.
 
-De [jaarlijkse handleiding](KBO_adressen_handleiding.md) beschrijft hoe je de bestanden maakt. Dit register laat zien wat er met de gegevens is gebeurd en wat Mtech+ nog moet nakijken.
+De [jaarlijkse handleiding](handleiding.md) beschrijft hoe je de bestanden maakt. Dit register laat zien wat er met de gegevens is gebeurd en wat Mtech+ nog moet nakijken.
 
 ## Overzicht van de controle
 

@@ -1,7 +1,17 @@
-# Bronbestanden, referentiegegevens en alle gegenereerde resultaten
-bronbestanden/
-kbo_zip/
-nis code/
+# Alleen de lege invoermappen mogen mee naar GitHub.
+/bronbestanden/*
+!/bronbestanden/crm/
+!/bronbestanden/balans/
+/bronbestanden/crm/*
+/bronbestanden/balans/*
+!/bronbestanden/crm/.gitkeep
+!/bronbestanden/balans/.gitkeep
+/kbo_zip/*
+!/kbo_zip/.gitkeep
+/nis code/*
+!/nis code/.gitkeep
+
+# Alle gegenereerde resultaten blijven lokaal.
 resultaten/
 
 # Ook losse kopieën van spreadsheets, exports en rapporten buiten deze mappen
