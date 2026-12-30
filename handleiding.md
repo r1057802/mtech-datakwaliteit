@@ -18,14 +18,13 @@ Dit doe je eenmalig. Je hebt Python nodig om de code uit te voeren. In Visual St
 1. Installeer [Python voor Windows](https://www.python.org/downloads/windows/). Python 3.13 is voor dit project getest. Vink **Add Python to PATH** aan als je die optie ziet.
 2. Installeer [Visual Studio Code](https://code.visualstudio.com/).
 3. Open VS Code en druk op **Ctrl+Shift+X**. Zoek **Python** van Microsoft en klik op **Install**. Doe hetzelfde voor **Jupyter** van Microsoft.
-4. Kies bovenaan **Terminal > New Terminal**. Typ de eerste opdracht hieronder en druk op Enter. Zie je een Python-versie, voer dan de tweede opdracht uit.
+4. Kies bovenaan **Terminal > New Terminal**. Controleer de Python-versie.
 
 ```powershell
 python --version
-python -m pip install pandas openpyxl xlrd jupyter ipykernel
 ```
 
-5. Wacht tot je opnieuw kunt typen. Bij een fout kijk je onderaan bij **Hulp bij problemen**.
+5. Bij een fout kijk je onderaan bij **Hulp bij problemen**. In stap 7 installeer je de pakketten in de nieuwe jaarmap.
 6. Registreer je zo nodig bij [KBO Open Data](https://kbopub.economie.fgov.be/kbo-open-data/login). Bevestig je account via de e-mail. Je gebruikt die login opnieuw bij stap 5.
 
 ## 2. Maak een aparte map voor het nieuwe jaar
@@ -36,7 +35,7 @@ python -m pip install pandas openpyxl xlrd jupyter ipykernel
 
 1. Sluit Excel en sluit de oude notebooks in VS Code.
 2. Open Verkenner met **Windows+E**. Maak naast de vorige projectmap een nieuwe map, bijvoorbeeld `Mtech+ 2027`. Bewaar de map van vorig jaar volledig.
-3. Kopieer de map `notebooks` en de bestanden `handleiding.md`, `data_quality_register.md` en `.gitignore` naar de nieuwe map.
+3. Kopieer de map `notebooks` en de bestanden `README.md`, `requirements.txt`, `handleiding.md`, `data_quality_register.md` en `.gitignore` naar de nieuwe map.
 4. Maak in de jaarmap drie lege mappen aan met de namen `bronbestanden`, `kbo_zip` en `nis code`. Let op de spatie in `nis code`.
 5. Open `bronbestanden` en maak daarin de twee submappen `crm` en `balans` aan.
 
@@ -51,6 +50,8 @@ Mtech+ 2027\
 ├── nis code\                      bpost en Statbel (stap 6)
 ├── notebooks\                     Notebooks voor stap 8
 ├── .gitignore
+├── README.md
+├── requirements.txt
 ├── handleiding.md
 └── data_quality_register.md
 ```
@@ -123,13 +124,19 @@ De datum bepaalt met welke situatie je vergelijkt. Een onderneming die tijdens h
 2. Controleer links of je `bronbestanden`, `kbo_zip`, `nis code` en `notebooks` naast elkaar ziet. Werk je met OneDrive, wacht dan tot alle bestanden lokaal beschikbaar zijn.
 3. Open deze handleiding in VS Code en druk op **Ctrl+Shift+V** voor de leesweergave.
 4. Controleer nog eens of je de juiste jaargang open hebt. Sluit alle Excelbestanden voordat je verdergaat.
+5. Open **Terminal > New Terminal** in de jaarmap met [requirements.txt](requirements.txt). Maak eenmalig per jaarmap de Python-omgeving aan en installeer de pakketten. Als je dit al via de [README](README.md) deed, ga je verder met stap 8.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
 ## 8. Voer de verwerking en de tests uit
 
 Open links de map `notebooks`. Begin met nummer 1 uit de tabel. Volg voor elk bestand dezelfde stappen.
 
 1. Dubbelklik op het bestand vanuit de nieuwe map. Sluit een eventueel nog geopend tabblad van vorig jaar.
-2. Klik rechtsboven op **Select Kernel** als er nog geen Python-versie gekozen is. Kies **Python Environments** en daarna de Python-versie uit stap 1.
+2. Klik rechtsboven op **Select Kernel**. Kies **Python Environments** en daarna `.venv` uit de huidige jaarmap.
 3. Klik bovenaan op **Run All** of **Alles uitvoeren**. Alle codeblokken worden nu in volgorde uitgevoerd.
 4. Wacht tot het laatste blok klaar is. Bij een rode foutmelding stop je hier en kijk je onderaan bij **Hulp bij problemen**.
 5. Controleer in Verkenner of het verwachte bestand van vandaag aanwezig is. Ga pas dan verder met het volgende nummer.
@@ -231,8 +238,8 @@ Volgend jaar begin je opnieuw bij stap 2.
 
 | Wat zie je? | Wat doe je? |
 | --- | --- |
-| Windows herkent `python` niet. | Sluit VS Code en open het opnieuw. Probeer `py --version`. Als dat werkt, gebruik ook `py -m pip install pandas openpyxl xlrd jupyter ipykernel`. |
-| Geen kernel of `ModuleNotFoundError` | Controleer de extensies en de Python-versie uit stap 1. Kies diezelfde versie bij **Select Kernel** en installeer de pakketten daarin. |
+| Windows herkent `python` niet. | Sluit VS Code en open het opnieuw. Probeer `py --version`. Als dat werkt, gebruik in stap 7 `py -m venv .venv` als eerste opdracht. |
+| Geen kernel of `ModuleNotFoundError` | Controleer de extensies uit stap 1. Kies de omgeving `.venv` bij **Select Kernel** en herhaal de installatie van de pakketten uit stap 7. |
 | Bestand ontbreekt of `FileNotFoundError` | Open de volledige jaarmap. Controleer namen, spaties, dubbele extensies en eventuele tussenmappen in `kbo_zip`. |
 | `PermissionError` of een bestand begint met `~$` | Sluit Excel, wacht tot de synchronisatie klaar is en voer de betrokken notebook opnieuw uit. |
 | Je ziet minder of meer dan 15 groene kolommen. | Controleer `velden_in_organisaties` en de groene celopmaak met de lijst in het register. Controleer of de opdracht gewijzigd is. |

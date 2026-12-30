@@ -37,7 +37,7 @@ Bekijk de [HTML-poster](resultaten/rapport/datakwaliteit_rapport.html#p2) en het
 
 **Begin met deze controles**
 
-1. Begin in [de opvolglijst](resultaten/datakwaliteit/audit_opvolging.xlsx) met de 1.699 actieve rijen met een somverschil of een gedeelde NOM-vermelding. Ze staan bovenaan in `Manueel controleren`. Controleer de werkplaats en referentieperiode voordat je een totaal overneemt.
+1. Maak de lokale opvolglijst `resultaten/datakwaliteit/audit_opvolging.xlsx` met [audit_opdracht.ipynb](notebooks/audit_opdracht.ipynb). Begin met de 1.699 actieve rijen met een somverschil of een gedeelde NOM-vermelding. Ze staan bovenaan in `Manueel controleren`. Controleer de werkplaats en referentieperiode voordat je een totaal overneemt.
 2. Bekijk de 1.055 CRM-uitzonderingen en 52 NOM-uitzonderingen. Controleer eerst de 54 CRM-rijen die nog in de NOM-lijsten voorkomen. Afwezigheid in de gebruikte KBO-lijst bewijst geen stopzetting.
 3. Onderzoek de 648 CRM-rijen zonder ingevulde NIS-code op het blad `NIS nakijken`. Bij 203 daarvan ontbreekt zelfs een voorstel.
 4. Controleer op `NIS met waarschuwing` eerst de 475 dossiers waarin de gemeente afwijkt van de CRM-postcode. Bij NOM hebben 128 rijen een NIS-code op basis van een onbevestigde postcode.

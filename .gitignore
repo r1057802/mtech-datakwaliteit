@@ -1,4 +1,4 @@
-# Alleen de lege invoermappen mogen mee naar GitHub.
+# Lokale invoer. De lege mappen blijven beschikbaar na een clone.
 /bronbestanden/*
 !/bronbestanden/crm/
 !/bronbestanden/balans/
@@ -11,29 +11,38 @@
 /nis code/*
 !/nis code/.gitkeep
 
-# Alle gegenereerde resultaten blijven lokaal.
-resultaten/
-
-# Ook losse kopieën van spreadsheets, exports en rapporten buiten deze mappen
+# Losse kopieën van databestanden, exports en archieven.
 *.xls*
 *.xlt*
 *.ods
 *.csv
 *.tsv
 *.zip
-*.json
-*.html
-*.htm
-*.pdf
+*.7z
+*.parquet
+*.pkl
+*_controle_resultaten.json
+~$*
 
-# Oude bestanden en opdrachttekst
-_niet_meer_nodig/
-CLAUDE (12).md
+# Van de resultaten delen we alleen de poster en het trajectverslag.
+/resultaten/*
+!/resultaten/rapport/
+/resultaten/rapport/*
+!/resultaten/rapport/datakwaliteit_rapport.html
+!/resultaten/rapport/trajectverslag.pdf
 
-# Tijdelijke bestanden
-.ipynb_checkpoints/
-__pycache__/
+# Lokale Python-omgeving, notebookcache en instellingen.
 .venv/
+venv/
 .env
 .env.*
-~$*
+!.env.example
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+
+# Oude werkbestanden en opdrachttekst.
+_niet_meer_nodig
+CLAUDE (12).md
