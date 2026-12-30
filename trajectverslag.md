@@ -67,7 +67,7 @@ Om te beoordelen of onze aanpak werkte, controleerden we de verwerkte bestanden 
 
 In de NOM-lijsten werkten we 1.145 adressen bij. Voor 6.588 van de 7.049 behouden rijen konden we de werkplaats bevestigen. Bij 333 rijen waren er meerdere mogelijkheden en bij 128 bleef de werkplaats onzeker.
 
-Voor 8.196 CRM-rijen vonden we een mogelijke NIS-code. Bij de eindcontrole merkten we dat het prototype sommige voorstellen te snel overnam. Daarom vullen we alleen lege velden aan bij een betrouwbare koppeling. In deze ronde vulden we 882 cellen aan in 832 CRM-rijen. Voor 6.863 rijen is nog een beoordeling nodig. Alle 45 tests van de beslisregels en de uitvoer slaagden.
+Voor 8.196 CRM-rijen vonden we een mogelijke NIS-code. We vulden alle 7.751 codes in waarvoor de gevonden adressen naar één gemeente wezen. Bij 4.392 daarvan bleef een waarschuwing over de koppeling met het dossier zichtbaar. Door elk veld apart te controleren, konden we ook adressen en fondsen aanvullen wanneer de aantallen onzeker waren. We vulden 8.337 lege cellen in en behielden de werknemersaantallen. Alle 129 tests slaagden.
 
 ## De overdracht aan Mtech+
 

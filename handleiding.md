@@ -73,6 +73,10 @@ Mtech+ 2027\
 4. Vergelijk bij twijfel de groene velden met de lijst in het [register](data_quality_register.md). Vraag bij ontbrekende velden een volledige export. Bij een opmaakprobleem kun je de groene celopmaak van vorig jaar kopiëren met **Opmaak kopiëren/plakken**. De code herkent de effen vulkleur van het Excel-thema (Accent 6).
 5. Noteer het aantal gegevensrijen van `organisaties` zonder de kopregel. Sluit Excel.
 
+**Werknemersaantallen uit een vorige ronde.** Kopieer het gecontroleerde `resultaten\crm_ingevuld\aantalperiodes.csv` uit de vorige jaarmap ongewijzigd naar `bronbestanden\crm\aantalperiodes.csv` in de nieuwe jaarmap. Dit bestand is optioneel. Zonder dit bewijs vervangt de verwerking geen bestaand aantal. Bewaar het bestand bij de beveiligde CRM-export. Open en bewaar het niet opnieuw in Excel, zodat voorloopnullen behouden blijven.
+
+De controle vergelijkt per veld de account-ID, het KBO-nummer en de waarde met de vorige export. Alleen een betrouwbare koppeling met beide groepen en een aantoonbaar nieuwer kwartaal kan de bestaande aantallen wijzigen. Bij een recentere CRM-bevestiging kan een lege NIS-code worden ingevuld als de adrescontrole één gemeente oplevert. Op actieve dossiers mag dan ook de bijbehorende lege gemeentenaam worden ingevuld. Bij een bevestiging in het NOM-kwartaal blijven afwijkende bestaande aantallen ook behouden. Een ontbrekende groep blijft onbekend.
+
 ## 4. Zet de NOM-lijsten klaar
 
 1. Vraag Mtech+ om de Excelbestanden **Bijdrage per werkgever** (WG_BALANS) van hetzelfde kwartaal.
@@ -120,7 +124,7 @@ De datum bepaalt met welke situatie je vergelijkt. Een onderneming die tijdens h
 3. Open deze handleiding in VS Code en druk op **Ctrl+Shift+V** voor de leesweergave.
 4. Controleer nog eens of je de juiste jaargang open hebt. Sluit alle Excelbestanden voordat je verdergaat.
 
-## 8. Voer de vier notebooks een voor een uit
+## 8. Voer de verwerking en de tests uit
 
 Open links de map `notebooks`. Begin met nummer 1 uit de tabel. Volg voor elk bestand dezelfde stappen.
 
@@ -136,6 +140,9 @@ Open links de map `notebooks`. Begin met nummer 1 uit de tabel. Volg voor elk be
 | 2 | `balans_invullen.ipynb` | `balans_gecontroleerd` en `balans_ingevuld` met de NOM-adressen en NIS-codes. |
 | 3 | `controle_resultaten.ipynb` | `datakwaliteit` met twee Excelbestanden en twee JSON-bestanden met de cijfers voor het rapport. |
 | 4 | `datakwaliteit_rapport.ipynb` | `rapport\datakwaliteit_rapport.html` met vier pagina's. |
+| 5 | `testcases.ipynb` | Controle van de beslisregels en de opgeslagen CRM-bestanden. Bekijk het aantal PASS en FAIL onderaan. |
+
+**Bij een FAIL** onderzoek je eerst het betrokken dossier en de reden in het controlebestand. Herhaal de verwerking en de tests voordat je de resultaten gebruikt.
 
 Je hoeft geen code te typen. De extra notebook `audit_opdracht.ipynb` is alleen bedoeld voor aanvullend onderzoek. Zie stap 11.
 
@@ -148,7 +155,7 @@ Je hoeft geen code te typen. De extra notebook `audit_opdracht.ipynb` is alleen 
 
 ## 10. Controleer of alle rijen terug te vinden zijn
 
-Gebruik de aantallen van dit jaar. De getallen hieronder zijn een rekenvoorbeeld uit de uitvoering van 20 december 2026.
+Gebruik de aantallen van dit jaar. De getallen hieronder zijn een rekenvoorbeeld uit de uitvoering van 30 december 2026.
 
 ### CRM
 
@@ -164,6 +171,12 @@ Gebruik de aantallen van dit jaar. De getallen hieronder zijn een rekenvoorbeeld
 4. Controleer of **dubbele accountid in de koppeltabel** en **NIS-codes buiten de geldige REFNIS-lijst** beide op nul staan.
 5. Open `uitzonderingen` en filter op `reden` en `in_wg_balans`. Open daarna `nis_open` en filter op `nis_status`. Gebruik in Excel **Gegevens > Filter** als er nog geen pijltjes boven de kolommen staan.
 6. Bekijk in `organisaties` de kolommen `adres_bron` en `nis_status`. Een ingevulde code uit een oud adres of meerdere mogelijke gemeenten vraagt nog controle.
+7. Bekijk `kbo_herstel` voor de oorspronkelijke waarde, het nummer met voorloopnul en eventuele andere CRM-rijen met dat nummer. Controleer `nom_zonder_crm` voordat je een nieuw dossier aanmaakt. De verwerking voegt zelf geen dossiers samen of toe.
+8. Filter `organisaties` op `statecodename` en lees `nis_beslissing` en `nis_waarschuwing` naast `beslissing`, `reden_beslissing` en `gewijzigde_velden`. De KBO-lijst bepaalt of de onderneming bestaat. Bij `in_kbo` = `ja` kan dezelfde onderneming een actief en een inactief CRM-dossier hebben. Op de inactieve rij mag alleen de lege NIS-code worden aangevuld als de gemeente van de vestiging betrouwbaar is vastgesteld. De status en de werknemersaantallen blijven daar ongewijzigd. Bij **Deels aangevuld, rest controleren** zie je in `gewijzigde_velden` welke gegevens zijn bevestigd. Een probleem met de aantallen blokkeert een apart bevestigd adres, een activiteit of een fonds niet. Neem deze rijen mee in de opvolging. Controleer bij **Automatisch actualiseren** de vorige en nieuwe kwartalen voor de drie aantallen.
+9. In `crm_controle_resultaten.xlsx` toont `crm_deel6_nis_per_status` de aantallen per status. In dit voorbeeld zijn alle 7.751 zekere codes ingevuld, verdeeld over 4.874 actieve en 2.877 inactieve dossiers. Een bestaande code of interne koppeling blijft behouden.
+10. Bekijk in `audit_opvolging.xlsx` na de extra controle uit stap 11 de tabbladen `NIS met waarschuwing` en `NIS nakijken`. Het eerste bevat ingevulde codes met een aandachtspunt bij de koppeling. Filter bijvoorbeeld op een afwijkend adres. Het tweede bevat lege codes waarbij de gevonden adressen verschillende gemeenten opleveren, alleen een oude postcode bekend is of een voorstel ontbreekt.
+11. Controleer `crm_deel6_nulverschil` in `crm_controle_resultaten.xlsx`. In het blad `Nulverschillen` van de opvolglijst staan de actieve dossiers waarin één bron nul en de andere een positief aantal vermeldt. Kijk in `nulverschil` om welke groep of welk totaal het gaat. Vergelijk werkplaats en kwartaal. Behandel een lege groep als onbekend.
+12. Controleer `Fonds bij nul` voor de ingevulde fondsen. Een expliciete nul sluit een fonds niet uit. De NOM-vermelding, de vertaling naar een CRM-fondsnaam en de interne ID moeten eenduidig zijn. Bekijk `Fondskeuze` voor alternatieve fondsnamen, `NACE zonder ID` voor bevestigde codes zonder CRM-koppeling en `RSZ open` voor niet overgenomen RSZ-voorstellen. Deze bladen kunnen dezelfde dossiers bevatten.
 
 In het CRM-werkbestand betekent **rood** een ontbrekend of ongeldig KBO-nummer en **oranje** een nummer dat ontbreekt in de KBO-lijst. **Geel** wijst op een oud, onbevestigd adres en **blauw** op meerdere mogelijke adressen.
 
@@ -189,7 +202,7 @@ In de NOM-werkbestanden betekent **geel** dat een ontbrekende waarde is aangevul
 1. Open in `resultaten\datakwaliteit` de bestanden `crm_controle_resultaten.xlsx` en `nom_controle_resultaten.xlsx`. Bij `inhoud` vind je de lijst met tabbladen.
 2. Open [data_quality_register.md](data_quality_register.md) in VS Code. Pas de tekst aan in het bewerkingsvenster. Het register wordt **handmatig** bijgewerkt.
 3. Vul de nieuwe datum, bronnen, aantallen en openstaande acties in. Volg de tabel onder **Jaarlijks bijwerken** in het register. Behoud de DQ-nummers, zodat je de jaren kunt vergelijken.
-4. Voor extra detail over NACE, gedeelde NOM-vermeldingen en onzekere NIS-codes kun je na de vier notebooks ook `audit_opdracht.ipynb` uitvoeren. Sluit eerst Excel. De uitkomst staat in `resultaten\datakwaliteit\audit_opvolging.xlsx`.
+4. Om de opvolglijst met onder meer nulverschillen en open keuzes te vernieuwen kun je na de tests ook `audit_opdracht.ipynb` uitvoeren. Sluit eerst Excel. De uitkomst staat in `resultaten\datakwaliteit\audit_opvolging.xlsx`.
 5. Druk op **Ctrl+S** om op te slaan. Bekijk de opmaak met **Ctrl+Shift+V**.
 
 ## 12. Bewaar en bezorg de juiste bestanden
@@ -199,6 +212,7 @@ Alle mappen in deze tabel staan onder `resultaten`.
 | Wat heb je nodig? | Welk bestand gebruik je? |
 | --- | --- |
 | CRM met ingevulde waarden | `crm_ingevuld\mtech+_werkgevers_PC.xlsx`. Dit heeft dezelfde naam als de bron. Controleer de map. |
+| Bewijs per aantal voor de volgende ronde | `crm_ingevuld\aantalperiodes.csv` met de aantallen en het bevestigde kwartaal per veld. Een lege periode betekent dat het kwartaal onbekend is. |
 | CRM-rijen die apart staan | `crm_ingevuld\mtech+_werkgevers_PC_niet_actief_of_ongeldig.xlsx` |
 | NOM met ingevulde adressen en NIS-codes | De regiobestanden in `balans_ingevuld`. Meerdere waarden staan in dezelfde cel, gescheiden door een verticale streep. |
 | NOM-rijen die apart staan | Het bestand dat eindigt op `_niet_meer_actief.xlsx` in `balans_ingevuld` |
@@ -226,4 +240,4 @@ Volgend jaar begin je opnieuw bij stap 2.
 | Een bron, kolomindeling, gemeentefusie of NACE-versie is gewijzigd. | Laat de koppelingen controleren. De huidige NACE-regels gebruiken NACE-BEL 2025. Controleer bij nieuwe fusies een paar gewijzigde gemeenten. |
 | Het rapport toont oude cijfers. | Controleer de jaarmap en wijzigingsdatum van de twee JSON-bestanden en de HTML. Na een fout kan het oude rapport blijven staan. Herstel de fout, maak het rapport opnieuw en druk in de browser op **Ctrl+F5**. |
 
-**Opnieuw uitvoeren**. Na een gewijzigde bron voer je alle vier de notebooks opnieuw uit. Ging alleen de rapportopmaak mis en zijn beide JSON-bestanden actueel, dan volstaat nummer 4. Bij een fout halverwege kies je **Restart Kernel** en daarna **Run All** voor de betrokken notebook. Voer vervolgens de resterende notebooks uit. Bewaar handmatige opmerkingen buiten de gegenereerde Excelbestanden, want die worden bij een nieuwe uitvoering overschreven.
+**Opnieuw uitvoeren**. Na een gewijzigde bron voer je de vier verwerkingsnotebooks en de tests opnieuw uit. Ging alleen de rapportopmaak mis en zijn beide JSON-bestanden actueel, dan volstaat nummer 4. Bij een fout halverwege kies je **Restart Kernel** en daarna **Run All** voor de betrokken notebook. Voer vervolgens de resterende notebooks uit. Bewaar handmatige opmerkingen buiten de gegenereerde Excelbestanden, want die worden bij een nieuwe uitvoering overschreven.

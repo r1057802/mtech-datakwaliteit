@@ -20,14 +20,18 @@ De aantallen zijn rijen, tenzij er uitdrukkelijk bedrijven of nummers staat. Een
 
 | Beslissing | Rijen | Uitkomst in het hoofdbestand |
 | --- | ---: | --- |
-| Automatisch aanvullen | 832 | 882 lege cellen aangevuld, inclusief 832 zichtbare NIS-codes en 11 bijbehorende ID’s voor NACE en fondsen. |
-| Manueel controleren | 6.863 | 4.048 actieve en 2.815 inactieve rijen blijven ongewijzigd. De redenen staan per rij in de controle. |
-| Behouden | 704 | Geen NOM-match en geen bijkomend signaal dat manuele controle vraagt. |
-| **Totaal** | **8.399** | **Geen bestaande waarde vervangen of gewist.** |
+| Automatisch aanvullen | 958 | De controle laat aanvulling toe. Bij 234 rijen bevestigen CRM en KBO de gemeente zonder NOM-match. |
+| Deels aangevuld, rest controleren | 6.793 | Afzonderlijk bevestigde gegevens zijn ingevuld. De koppeling of andere gegevens vragen nog controle. |
+| Automatisch actualiseren | 0 | Voor geen enkel afwijkend werknemersaantal kon een oudere CRM-periode worden aangetoond. |
+| Manueel controleren | 512 | 241 actieve en 271 inactieve rijen blijven volledig ongewijzigd. |
+| Behouden | 136 | Geen bruikbare NOM-match of geen aanvulling nodig. |
+| **Totaal** | **8.399** | **8.337 lege cellen aangevuld in 7.751 rijen. Geen bestaande waarde vervangen of gewist.** |
 
-Open `crm_gecontroleerd` en filter het blad `organisaties` op `beslissing`. Lees `reden_beslissing` naast de bronwaarden en voorstellen. Het blad `Manueel controleren` in `resultaten/datakwaliteit/audit_opvolging.xlsx` verwijst naar de bijbehorende rijnummers. Een voorstel in de controletabel kan afwijken van de uiteindelijke export.
+Voor **7.305 rijen** blijft een controle nodig. Dat zijn de 512 volledig ongewijzigde rijen met een waarschuwing en de 6.793 rijen met een gedeeltelijke aanvulling.
 
-**45 tests geslaagd** in [testcases.ipynb](notebooks/testcases.ipynb). De 30 voorbeelden en 15 bestandscontroles omvatten ook de echte Volvo-rij. Deze behoudt 2.854 arbeiders, 959 bedienden en 3.813 werknemers. Geen van de 3.213 inactieve CRM-rijen in het hoofdbestand is aangepast. Bij 176 rijen ligt de bevestigingsdatum na 30 september 2025, waaronder 154 in 2026. Ook die rijen zijn ongewijzigd.
+Open het blad `organisaties` in het gecontroleerde CRM-bestand. Vergelijk `beslissing`, `reden_beslissing`, `nis_beslissing`, `nis_waarschuwing` en `gewijzigde_velden`. Het blad `Manueel controleren` in `resultaten/datakwaliteit/audit_opvolging.xlsx` bevat beide groepen met hun rijnummers.
+
+**129 tests geslaagd** in [testcases.ipynb](notebooks/testcases.ipynb). De 91 voorbeelden en 38 bestandscontroles omvatten ook de echte Volvo-rij. Deze behoudt 2.854 arbeiders, 959 bedienden en 3.813 werknemers. Bij 2.877 van de 3.213 inactieve CRM-rijen is uitsluitend de lege NIS-code ingevuld. Alle statussen en werknemersaantallen bleven behouden. Bij 176 rijen ligt de bevestigingsdatum na 30 september 2025, waaronder 154 in 2026. Van die 176 rijen kregen er 171 alleen de NIS-code en 2 ook de bijbehorende gemeentenaam. De overige 3 bleven ongewijzigd.
 
 Bekijk de [HTML-poster](resultaten/rapport/datakwaliteit_rapport.html#p2) en het [trajectverslag](trajectverslag.md) voor de resultaten en de gemaakte keuzes.
 
@@ -35,8 +39,8 @@ Bekijk de [HTML-poster](resultaten/rapport/datakwaliteit_rapport.html#p2) en het
 
 1. Begin in [de opvolglijst](resultaten/datakwaliteit/audit_opvolging.xlsx) met de 1.699 actieve rijen met een somverschil of een gedeelde NOM-vermelding. Ze staan bovenaan in `Manueel controleren`. Controleer de werkplaats en referentieperiode voordat je een totaal overneemt.
 2. Bekijk de 1.055 CRM-uitzonderingen en 52 NOM-uitzonderingen. Controleer eerst de 54 CRM-rijen die nog in de NOM-lijsten voorkomen. Afwezigheid in de gebruikte KBO-lijst bewijst geen stopzetting.
-3. Zoek voor de 203 CRM-rijen zonder NIS-code het adres van de werkplaats op.
-4. Bevestig de werkplaats bij meerdere adressen of een oude postcode. Bij NOM hebben 128 rijen een NIS-code op basis van een onbevestigde postcode.
+3. Onderzoek de 648 CRM-rijen zonder ingevulde NIS-code op het blad `NIS nakijken`. Bij 203 daarvan ontbreekt zelfs een voorstel.
+4. Controleer op `NIS met waarschuwing` eerst de 475 dossiers waarin de gemeente afwijkt van de CRM-postcode. Bij NOM hebben 128 rijen een NIS-code op basis van een onbevestigde postcode.
 5. Vergelijk bij NACE de voorgestelde code met de werkelijk ingevulde code. Leg twijfelgevallen voor aan de CRM-beheerder.
 
 ## De 15 groene CRM-velden
@@ -49,19 +53,33 @@ De tweede kolom telt uitsluitend lege cellen in de **9.454 bronrijen**. Een inge
 | `name` | 0 | 529 namen met de waarschuwing ‘nakijken’ behouden. De KBO-naam staat in het controlebestand. |
 | `statecodename` | 0 | Signalen uit KBO en NOM in `status_check`. De CRM-status blijft behouden. |
 | `mt_organizationno` | 3 | Vorm, controlecijfer en aanwezigheid in de KBO. Bij een probleem gaat de rij apart. |
-| `address1_line1` | 2.871 | 9 straatadressen aangevuld. |
-| `address1_postalcode` | 2.877 | 9 postcodes aangevuld. |
-| `address1_city` | 2.878 | 10 gemeenten aangevuld. |
-| `mt_niscodeid` | 9.454 | De interne ID blijft leeg. Van de 8.196 rijen met een voorstel krijgen er 832 een zichtbare code in `mt_niscodeidname`. |
+| `address1_line1` | 2.871 | 102 straatadressen aangevuld. |
+| `address1_postalcode` | 2.877 | 102 postcodes aangevuld. |
+| `address1_city` | 2.878 | 238 gemeenten aangevuld. |
+| `mt_niscodeid` | 9.454 | De interne ID blijft leeg. Van de 8.196 rijen met een voorstel krijgen er 7.751 een zichtbare code in `mt_niscodeidname`. |
 | `mt_rszno` | 230 | Vergelijking met NOM en controle van de vorm. Geen wijzigingen. |
-| `mt_nacecodeidname` | 1.413 | 5 aangevuld met een eenduidige CRM-ID. Zie DQ-21 en DQ-22. |
+| `mt_nacecodeidname` | 1.413 | 14 aangevuld met een eenduidige CRM-ID. Zie DQ-21 en DQ-22. |
 | `mt_numberworkers` | 3.151 | Geen wijziging van de arbeidersaantallen. |
 | `mt_numberclerks` | 3.251 | Geen wijziging van de bediendenaantallen. |
 | `mt_numberemployees` | 2.310 | Geen wijziging van de werknemerstotalen. Zie DQ-23. |
-| `mt_managementorganizationworkeridname` | 162 | 4 fondsen voor arbeiders aangevuld. |
-| `mt_managementorganizationclerkidname` | 392 | 2 fondsen voor bedienden aangevuld. |
+| `mt_managementorganizationworkeridname` | 162 | 37 fondsen voor arbeiders aangevuld. |
+| `mt_managementorganizationclerkidname` | 392 | 11 fondsen voor bedienden aangevuld. |
 
-De kolommen `mt_niscodeidname` en `mt_provinceidname` geven extra informatie. Ze tellen niet mee als groen veld. De tellingen van wijzigingen gaan over de 8.399 behouden rijen.
+De kolommen `mt_niscodeidname` en `mt_provinceidname` geven extra informatie. Ze tellen niet mee als groen veld. De tellingen van wijzigingen gaan over de 8.399 behouden rijen. In totaal zijn 10 provincies toegevoegd. De 8.337 ingevulde cellen omvatten ook 72 interne CRM-ID’s voor provincie, NACE en fondsen.
+
+### Welke gegevens konden los van de aantallen worden aangevuld?
+
+Vergeleken met de vorige export zijn bij **268 actieve dossiers** 482 zichtbare velden en 62 bijbehorende ID’s extra ingevuld. Een veld dat al een waarde had, bleef behouden.
+
+| Extra aanvulling | Aantal velden | Hoe is dit gecontroleerd? |
+| --- | ---: | --- |
+| Gemeente | 230 | De officiële naam in REFNIS hoort bij de zekere NIS-code. Bij 131 dossiers blijft er een waarschuwing over de koppeling. |
+| Straat en nummer, postcode | 95 + 95 | KBO en NOM bevestigen dezelfde enige vestiging. Bij 93 ontbreekt een volledige werknemersverdeling en bij 2 verschilt het totaal. |
+| Provincie | 10 | De postcode komt overeen en verwijst naar de bevestigde gemeente. De provincie heeft één CRM-ID. |
+| NACE | 9 | NOM en de RSZ-activiteit in KBO geven dezelfde code en er is één passende CRM-ID. |
+| Fonds voor arbeiders of bedienden | 34 + 9 | NOM vermeldt een fonds voor de groep. De fondsnaam en CRM-ID zijn eenduidig gekoppeld. |
+
+Bij de **43 extra fondsen** vermeldt CRM voor de betrokken groep telkens nul. NOM vermeldt 41 keer ook nul en bij twee dossiers respectievelijk 1 en 99 bedienden. De werknemersaantallen bleven staan. Het blad `Fonds bij nul` telt alle 48 ingevulde fondsen in 47 dossiers, inclusief de 5 eerdere aanvullingen.
 
 ## CRM | KBO-nummer en dubbele rijen
 
@@ -69,12 +87,14 @@ Open `resultaten\crm_gecontroleerd\mtech+_werkgevers_PC_gecontroleerd.xlsx`. Bij
 
 | Nr. | Vaststelling | Wat doet Mtech+? |
 | --- | --- | --- |
-| DQ-01 | 72 ongeldige of ontbrekende KBO-nummers. 6 leeg of zonder cijfers, 48 met verkeerde lengte, 3 met verkeerd begincijfer en 15 met fout controlecijfer. | Filter `uitzonderingen` op `reden`. Zoek het nummer op voordat je cijfers of voorloopnullen toevoegt. |
+| DQ-01 | 72 ongeldige of ontbrekende KBO-nummers. 6 leeg of zonder cijfers, 48 met verkeerde lengte, 3 met verkeerd begincijfer en 15 met fout controlecijfer. | Filter `uitzonderingen` op `reden`. Bekijk de 44 kandidaten op `kbo_herstel`. Bij 38 bevestigt KBO het nummer na toevoeging van een nul. Alle 38 komen al elders in CRM voor. Controleer het dossier vóór samenvoeging. |
 | DQ-02 | 983 rijen met een geldig formaat ontbreken in deze KBO-lijst. Het gaat om 795 nummers. 54 rijen met 33 nummers staan nog in NOM. | Filter op `in_wg_balans` = `ja`. Controleer het nummer en de historiek in [KBO Public Search](https://kbopub.economie.fgov.be/kbopub/zoeknummerform.html). |
 | DQ-03 | Van die 983 rijen staan er 255 in het CRM op `Actief`. | Controleer de status op de juiste datum en zoek een eventueel opvolgend nummer. |
 | DQ-04 | 75 inactieve CRM-rijen bij 58 bedrijven komen voor in KBO en NOM zonder andere actieve CRM-rij. | Zoek in `status_check` naar `CRM inactief, maar actief in KBO en in balans`. Bevestig de status. |
 | DQ-05 | 2.435 ondernemingen met meerdere CRM-rijen. Bij 2.006 is er een actieve rij, bij 238 geen en bij 191 meer dan een. | Vergelijk bij meerdere actieve rijen de naam, vestiging, het adres en paritair comité. Voeg rijen alleen samen na bevestiging. |
 | DQ-06 | De CRM-bron bevat geen apart vestigingsnummer. Een ondernemingsnummer kan bij verschillende werkplaatsen horen. | Laat het vestigingseenheidsnummer per werkplaats registreren waar dat mogelijk is. |
+
+Alle 44 kandidaten zijn inactieve CRM-rijen. Bij 42 staan ook letters vóór de cijfers. De herstelde sleutel dient voor vergelijking. De oorspronkelijke waarde en het afzonderlijke dossier blijven bewaard. Op `nom_zonder_crm` staat één onderneming die in NOM en KBO voorkomt en na die vergelijking nog in het CRM ontbreekt. Controleer MTTECH (1006311157) vóór aanmaak.
 
 ## CRM | Adres en NIS-code
 
@@ -90,7 +110,7 @@ De controle gebruikt een passende NOM-vermelding of KBO-vestiging. Als de oude C
 | DQ-12 | Bij 475 rijen wijkt de gemeente af. Bij 77 verandert alleen de postcode binnen dezelfde gemeente. | Filter op `postcode_check` en vergelijk de vestiging met de CRM-rij. |
 | DQ-13 | De provincie verschilt bij 427 rijen in de totale controle, waarvan 411 in `organisaties`. | Filter op `provincie_check` = `verschilt` en controleer `mt_provinceidname`. |
 | DQ-14 | 8 postcodes bevatten geen los blok van vier cijfers. 6 blijven ongewijzigd en 2 staan apart. De NIS-controle vindt 6 behouden rijen zonder bruikbare Belgische postcode. | Bekijk de 6 via `nis_open` en `nis_status`. Controleer land en werkadres. |
-| DQ-15 | Alle 9.454 interne NIS-ID’s zijn leeg. Bij 8.196 behouden rijen is een code voorgesteld en bij 203 ontbreekt een voorstel. De export bevat 832 zichtbare codes. | Gebruik `koppeltabel` voor de gevonden codes. Laat de CRM-beheerder de interne koppeling regelen. |
+| DQ-15 | Alle 9.454 interne NIS-ID’s zijn leeg. Bij 8.196 behouden rijen is een code voorgesteld en bij 203 ontbreekt een voorstel. De export bevat 7.751 zichtbare codes. | Gebruik `koppeltabel` voor de gevonden codes. Laat de CRM-beheerder de interne koppeling regelen. |
 | DQ-16 | Bij 1.897 rijen staat tekst na een los blok van vier cijfers. 1.739 blijven ongewijzigd en 158 staan apart. | Controleer in `address1_postalcode` of de tekst een plaatsnaam is of deel uitmaakt van een buitenlandse postcode. |
 
 ### Hoe zeker is de CRM-koppeling?
@@ -106,6 +126,22 @@ De controle gebruikt een passende NOM-vermelding of KBO-vestiging. Als de oude C
 
 De 8.196 rijen in `koppeltabel` hebben elk een eigen `accountid`. Alle opgenomen NIS-codes komen voor in de gebruikte geldige REFNIS-lijst. Een geldige gemeentecode kan nog bij de verkeerde werkplaats horen.
 
+### Wat betekent de CRM-status voor de NIS-code?
+
+| Status van de CRM-rij | Rijen | Met voorstel | Gemeente als zeker ingedeeld | Ingevuld in de export |
+| --- | ---: | ---: | ---: | ---: |
+| Actief | 5.186 | 5.090 | 4.874 | 4.874 |
+| Inactief | 3.213 | 3.106 | 2.877 | 2.877 |
+| **Samen** | **8.399** | **8.196** | **7.751** | **7.751** |
+
+De KBO-lijst van 4 december 2026 bevat alle **5.765 verschillende ondernemingsnummers** van de 8.399 behouden CRM-rijen. Het veld `in_kbo` bevestigt dat de onderneming in deze lijst staat. De CRM-status geldt per dossier. Bij 2.053 ondernemingen zijn er zowel actieve als inactieve dossiers.
+
+Alle **7.751** rijen met `nis_status` **zeker** hebben nu een zichtbare code in `mt_niscodeidname`. Bij 7.705 rijen is er één kandidaatadres en bij 46 leiden alle kandidaatadressen naar dezelfde gemeente. De status ‘zeker’ geldt voor de gemeente van de gevonden adressen. De koppeling tussen een adres en het juiste CRM-dossier kan nog controle vragen.
+
+Bij **4.392** ingevulde codes staat het eerste signaal in `nis_waarschuwing`. Het betreft 2.999 keer het adres of de vestigingskeuze, 1.231 keer de naam of de status en 162 keer een recentere bevestiging als eerste signaal. De overige controles blijven beschikbaar naast de code. Zo wijkt de gemeente bij 475 dossiers af van die van de CRM-postcode. Controleer deze rijen via `postcode_check`. De oorspronkelijke CRM-adressen zijn daarbij behouden.
+
+Op het blad `NIS nakijken` staan de **648** rijen zonder ingevulde code, waarvan 312 actief en 336 inactief. Bij 252 zijn meerdere gemeenten mogelijk, bij 193 is er alleen een oude CRM-postcode en bij 203 ontbreekt een voorstel.
+
 ## CRM | Naam, RSZ, NACE, aantallen, fonds en status
 
 In de laatste kolom lees je welke filters je in `organisaties` kunt gebruiken. De controle gebruikt de NOM-vermelding die bij dezelfde naam, hetzelfde adres of de enige vermelding van het KBO-nummer hoort. In `balans_koppeling` zie je welke koppeling is gebruikt.
@@ -117,7 +153,7 @@ In de laatste kolom lees je welke filters je in `organisaties` kunt gebruiken. D
 | DQ-19 | 29 RSZ-nummers met onjuiste lengte of controlegetal. 10 blijven open en 19 staan apart. | Controleer ook de afwijkende nummers in `crm_rsz_overzicht` en vraag het juiste nummer op. |
 | DQ-20 | 233 leeg of zonder cijfers. 149 blijven leeg en 84 staan apart. Van 41 nummers met ontbrekende voorloopnullen blijven er 27 ongewijzigd en staan er 14 apart. | Vraag ontbrekende nummers op. Bekijk `crm_rsz_overzicht` voor de verdeling. |
 | DQ-21 | Alle 2.344 bestaande NACE-codes uit 2008 bleven behouden. Bij 2.341 is een actuele code voorgesteld. | Filter `nace_check` op `oude code` en vergelijk het voorstel met het eindbestand. |
-| DQ-22 | 1.413 lege NACE-velden in de bron. Van 862 voorstellen voor lege velden zijn er 5 ingevuld. Bij 602 behouden rijen wijkt de bestaande code af. | Bekijk `nace_check` en `nace_2025`. Controleer de activiteit en de beschikbare CRM-koppeling. |
+| DQ-22 | 1.413 lege NACE-velden in de bron. Van 862 voorstellen voor lege velden zijn er 14 ingevuld. Bij 602 behouden rijen wijkt de bestaande code af. | Bekijk `nace_check` en `nace_2025`. Controleer de activiteit en de beschikbare CRM-koppeling. |
 | DQ-23 | 440 rijen verschillen van een volledig NOM-record, waarvan 335 alleen in het totaal. Bij 2.552 is de NOM-verdeling onvolledig of niet eenduidig. In 448 CRM-bronrijen klopt de som al niet. | Controleer `aantal_check` en `balans_koppeling`. Controleer de afbakening van het totaal en voorkom dubbeltelling. |
 | DQ-24 | Bij 129 behouden rijen wijkt het fonds af, waarvan 36 met CRM-status `Actief`. | Controleer `fonds_check` en bevestig welke CRM-fondsnaam bij elk provinciaal fonds hoort. |
 | DQ-25 | 336 rijen hebben een KBO-melding van faillissement of ontbinding. 106 staan in het CRM op `Actief`. | Filter `status_check` op `let op` en beoordeel de actuele situatie voor een statuswijziging. |
@@ -126,7 +162,17 @@ De 8.399 rijen vallen voor de aantallen in vijf groepen. Bij 2.269 komen de aant
 
 In `nom_controle` staan 2.873 rijen die een NOM-vermelding delen, inclusief inactieve rijen. Daarvan delen 72 actieve CRM-rijen bij 35 ondernemingsnummers een vermelding met minstens één andere actieve rij. Tel deze aantallen niet per CRM-rij op. Controleer eerst of ze bij de onderneming of bij de werkplaats horen.
 
-De CRM-bevestigingsdatum geldt uit voorzorg voor de volledige rij. Laat Mtech+ bepalen welke velden die datum werkelijk bevestigt. De regel voor het RSZ-controlegetal en de koppeling van fondsnamen zijn uit de gegevens afgeleid. Laat Mtech+ deze regels bevestigen.
+Bij 2.000 actieve koppelingen ontbreekt één groep voor de volledige onderneming in NOM. Voor die groep vermeldt CRM 1.344 keer expliciet nul, 655 keer niets en één keer twee bedienden. Een ontbrekende groep blijft daarom onbekend. In `aantalperiodes.csv` krijgen 724 rijen een bevestigde periode voor alle drie de aantallen. Een nieuwere volledige NOM kan een bestaand aantal alleen vervangen bij een betrouwbare koppeling en een aantoonbaar ouder kwartaal voor alle bestaande aantallen.
+
+Op het blad `Nulverschillen` staan **52 actieve dossiers** met een nul in de ene bron en een positief aantal in de andere. Bij 43 vermeldt CRM nul en bij 9 vermeldt NOM nul. Dit kan gaan om arbeiders, bedienden of het totaal. In 26 dossiers verschilt het totaal op die manier. Controleer per dossier de vestiging en de periode. Een ontbrekend of ongeldig getal telt nooit als nul. Ook bij 293 inactieve dossiers staat een signaal in `nulverschil` in het controlebestand.
+
+Drie selecties in de opvolglijst helpen bij de resterende actieve dossiers. De groepen kunnen overlappen.
+
+- Op `Fondskeuze` staan 8 dossiers met nul bedienden in beide bronnen. Voor Oost- en West-Vlaanderen komt zowel een provinciale als een gezamenlijke fondsnaam voor. Controleer de juiste CRM-koppeling.
+- Op `NACE zonder ID` staan 24 voorstellen met een gelijke code in NOM en KBO. Voor de 14 verschillende codes ontbreekt een CRM-ID in de bron. Vraag de referentietabel op bij de CRM-beheerder.
+- Op `RSZ open` staan 11 lege velden met een voorstel. Bij 8 is de NOM-vermelding gedeeld, bij 2 hoort ze bij een andere CRM-rij en bij 1 zijn er meerdere kandidaten.
+
+Bij een recentere CRM-bevestiging kan alleen een lege NIS-code en, op actieve dossiers, de bijbehorende lege gemeentenaam worden aangevuld. Laat Mtech+ bepalen welke velden die datum werkelijk bevestigt. De regel voor het RSZ-controlegetal en de koppeling van fondsnamen zijn uit de gegevens afgeleid. Laat Mtech+ deze regels bevestigen.
 
 ### Welke NACE-voorstellen zijn overgenomen?
 
@@ -136,9 +182,9 @@ Vergelijk `mt_nacecodeidname` per `accountid` tussen het gecontroleerde en het i
 | --- | ---: | ---: | ---: | ---: |
 | Oude code uit 2008 | 2.344 | 0 | 2.341 | 3 |
 | Afwijkende bestaande code | 602 | 0 | 597 | 5 |
-| Leeg veld met voorstel | 862 | 5 | 857 | 0 |
+| Leeg veld met voorstel | 862 | 14 | 848 | 0 |
 
-Bij 2.938 bestaande codes bleef de waarde behouden ondanks een voorstel. Daarnaast zijn er 857 lege velden met een ongebruikt voorstel. De tabel toont alleen deze drie groepen.
+Bij 2.938 bestaande codes bleef de waarde behouden ondanks een voorstel. Daarnaast zijn er 848 lege velden met een ongebruikt voorstel, waarvan 253 op actieve dossiers. De tabel toont alleen deze drie groepen.
 
 ## NOM | Onderneming, werkplaats en NIS-code
 
@@ -176,9 +222,9 @@ Dit Markdown-bestand verandert niet automatisch. Werk elk jaar in een kopie in d
 
 | Onderdeel | Bestand | Tabbladen voor de jaarlijkse telling |
 | --- | --- | --- |
-| Beslissingen en bescherming | CRM | `crm_deel6_beslissingen`, `crm_deel6_beschermd` |
+| Beslissingen en bescherming | CRM | `crm_deel6_beslissingen`, `crm_deel6_nis_per_status`, `crm_deel6_nis_signalen`, `crm_deel6_beschermd` |
 | Groene velden | CRM | `crm_bron_lege_velden`, `crm_deel6_ingevuld` |
-| DQ-01 tot DQ-06 | CRM | `crm_bron_kbo`, `crm_bron_dubbels`, `crm_deel1_redenen`, `crm_deel1_in_nom` |
+| DQ-01 tot DQ-06 | CRM | `crm_bron_kbo`, `crm_bron_dubbels`, `crm_deel1_redenen`, `crm_deel1_herstel`, `crm_deel1_in_nom` |
 | DQ-07 tot DQ-16 | CRM | `crm_bron_problemen`, `crm_postcode_overzicht`, `crm_deel2_adres_per_groep`, `crm_deel3_nis_status`, `crm_deel3_postcode_check`, `crm_deel3_provincie_check` |
 | DQ-17 tot DQ-25 | CRM | `crm_rsz_overzicht`, `crm_deel4_controles`, `crm_deel6_ingevuld` |
 | DQ-B01 tot DQ-B07 | NOM | `bron_problemen`, `stap4_kbo_redenen`, `stap7_vestigingen_uitkomst`, `stap7_vestigingen_rest` |
